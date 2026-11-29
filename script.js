@@ -3,6 +3,11 @@ const menu = document.getElementById("site-menu");
 
 function syncNavLayout() {
   if (!header || !menu) return;
+  if (window.matchMedia("(max-width: 859px)").matches) {
+    header.classList.remove("is-wide");
+    menu.setAttribute("popover", "auto");
+    return;
+  }
   const inner = header.querySelector(".header-inner");
   header.classList.add("is-wide");
   const fits = inner.scrollWidth <= inner.clientWidth;
